@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Card</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffe0ea,#fff3e0);
+    overflow:hidden;
+}
+
+.card{
+    width:380px;
+    background:rgba(255,255,255,0.95);
+    border-radius:35px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+/* CAKE */
+
+.cake{
+    position:relative;
+    width:220px;
+    margin:auto;
+    margin-bottom:30px;
+}
+
+.layer{
+    border-radius:25px;
+    margin:auto;
+    position:relative;
+    box-shadow:
+    inset 0 4px 10px rgba(255,255,255,0.3),
+    inset 0 -6px 10px rgba(0,0,0,0.15),
+    0 8px 15px rgba(0,0,0,0.15);
+}
+
+.top{
+    width:110px;
+    height:55px;
+    background:linear-gradient(to bottom,#d8a47f,#9b6b43);
+}
+
+.middle{
+    width:160px;
+    height:60px;
+    background:linear-gradient(to bottom,#c58b5f,#7a4e2c);
+    margin-top:-10px;
+}
+
+.bottom{
+    width:220px;
+    height:70px;
+    background:linear-gradient(to bottom,#b87a50,#5c3821);
+    margin-top:-10px;
+}
+
+.layer::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:15px;
+    background:#fff3ee;
+    border-radius:20px;
+}
+
+.candle{
+    width:12px;
+    height:45px;
+    background:linear-gradient(to bottom,#ff8fab,#ff4d6d);
+    margin:auto;
+    border-radius:10px;
+    position:relative;
+}
+
+.flame{
+    width:18px;
+    height:18px;
+    background:gold;
+    position:absolute;
+    top:-18px;
+    left:-3px;
+    border-radius:50%;
+    box-shadow:0 0 20px gold;
+    animation:flicker .5s infinite alternate;
+}
+
+@keyframes flicker{
+    from{transform:scale(1);}
+    to{transform:scale(1.15);}
+}
+
+/* TEXT */
+
+h1{
+    color:#ff5c8a;
+    margin-bottom:15px;
+    font-size:35px;
+}
+
+p{
+    color:#555;
+    line-height:1.8;
+    font-size:16px;
+    margin-bottom:25px;
+}
+
+/* BUTTON */
+
+button{
+    padding:13px 30px;
+    border:none;
+    border-radius:30px;
+    background:#ff5c8a;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 5px 15px rgba(255,92,138,.4);
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#ff3f75;
+}
+
+/* HEARTS */
+
+.hearts span{
+    position:absolute;
+    font-size:22px;
+    animation:hearts 6s linear infinite;
+    opacity:.7;
+}
+
+@keyframes hearts{
+    0%{
+        transform:translateY(0);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-800px);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts">
+    <span style="left:10%;">💖</span>
+    <span style="left:25%; animation-delay:1s;">💕</span>
+    <span style="left:50%; animation-delay:2s;">💗</span>
+    <span style="left:75%; animation-delay:3s;">💞</span>
+    <span style="left:90%; animation-delay:4s;">💓</span>
+</div>
+
+<div class="card">
+
+    <div class="cake">
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+        <div class="layer top"></div>
+        <div class="layer middle"></div>
+        <div class="layer bottom"></div>
+
+    </div>
+
+    <h1>Happy Birthday 🎂</h1>
+
+    <p>
+        สุขสันต์วันเกิดนะคะ 🎉💖<br>
+        ขอให้มีความสุขมากๆ ยิ้มเยอะๆ  
+        เจอแต่เรื่องดีๆ คนดีๆ และสมหวังในทุกสิ่งที่ตั้งใจ ✨  
+        ขอให้ปีนี้เป็นปีที่น่ารักที่สุดสำหรับพี่เลยนะ 🎀
+    </p>
+
+    <button onclick="alert('ขอให้มีความสุขมากๆนะคะ คิดอะไรก็ขอให้สมหวัง รวยๆเฮงๆ 💕')">
+        กดรับคำอวยพร
+    </button>
+
+</div>
+
+</body>
+</html>
